@@ -10,9 +10,9 @@ if ! oc whoami &>/dev/null; then
 fi
 
 
-if oc get subscription -n metallb-system metallb >/dev/null 2>&1; then
+if oc get subscription -n metallb-system metallb-operator-sub >/dev/null 2>&1; then
   echo "MetalLB Subscription found. Deleting..."
-  oc delete subscription -n metallb-system metallb
+  oc delete subscription -n metallb-system metallb-operator-sub
 
   CSV_NAME=$(oc get csv -n metallb-system -o name | grep metallb || true)
   if [ -n "$CSV_NAME" ]; then
@@ -30,6 +30,6 @@ fi
 
 else
 
-echo "MetalLB Subscription not found. Deleting"
+echo "MetalLB Subscription not found."
 
 fi
